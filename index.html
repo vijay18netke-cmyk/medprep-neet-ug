@@ -2,285 +2,237 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#101d3a">
-<title>MedPrep NEET UG V4</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MedPrep NEET UG</title>
 <style>
+:root{--navy:#101d3a;--blue:#203e70;--light:#eef3fb;--white:#fff;--green:#16845b}
 *{box-sizing:border-box}
-body{margin:0;background:#f3f5fa;color:#182746;font-family:Arial,sans-serif}
-header{background:#101d3a;color:white;padding:25px 20px;border-radius:0 0 24px 24px}
-header h1{margin:0;font-size:25px}header span{color:#6dc5ff}
-header p{color:#c5d4ed;font-size:13px}
-main{max-width:750px;margin:auto;padding:16px}
-.card{background:white;padding:17px;border-radius:15px;margin:13px 0;box-shadow:0 3px 12px #172b4b0c}
-h2{font-size:20px}h3{font-size:16px}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}
-.subject{padding:17px;background:white;border:1px solid #e3e9f2;border-radius:14px;text-align:left;color:#172746;cursor:pointer}
-.subject b{display:block;margin:9px 0}
-.big{font-size:25px;color:#1c5799;font-weight:bold}
-small,.muted{color:#78869c;font-size:12px}
-button{border:0;background:#174b91;color:white;padding:12px 16px;border-radius:9px;font-weight:bold;cursor:pointer}
-.secondary{background:#e9f0fa;color:#174b91}
-.full{width:100%}
-.option{display:block;width:100%;text-align:left;background:#f0f4fa;color:#182746;margin:9px 0}
-.correct{background:#d9f5e3!important;border:1px solid #42a36c}
-.wrong{background:#ffe1e1!important;border:1px solid #cf5555}
-.bar{height:9px;background:#e7edf5;border-radius:20px;margin:12px 0;overflow:hidden}
-.fill{height:100%;background:#2884d3;width:0}
+body{margin:0;background:#f3f6fc;color:#17233b;font-family:Arial,sans-serif}
+header{background:var(--navy);color:white;padding:22px 16px}
+header h1{margin:0;font-size:25px}
+header p{margin:7px 0 0;color:#cbd7ed}
+nav{display:flex;gap:8px;overflow:auto;padding:12px;background:white;position:sticky;top:0;z-index:2}
+nav button,.btn{border:0;border-radius:9px;padding:11px 15px;background:var(--blue);color:white;font-weight:bold;cursor:pointer}
+nav button{white-space:nowrap}
+main{max-width:850px;margin:auto;padding:16px}
+.card{background:white;border-radius:14px;padding:17px;margin:12px 0;box-shadow:0 3px 12px #17233b10}
+h2{color:var(--navy);font-size:21px}
+h3{margin-top:0;color:var(--blue)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}
+.subject{background:var(--light);padding:18px;border-radius:12px;cursor:pointer;border:1px solid #dce5f4}
+.subject strong{display:block;font-size:18px;color:var(--navy)}
+.subject span{font-size:13px;color:#53627b}
+select{width:100%;padding:12px;border:1px solid #ccd5e3;border-radius:8px;margin:8px 0;font-size:15px;background:white}
+.option{display:block;width:100%;text-align:left;padding:13px;margin:8px 0;border:1px solid #d5deeb;border-radius:9px;background:white;color:#17233b;cursor:pointer}
+.option:disabled{cursor:default}
+.option.correct{background:#e1f5eb;border-color:#16845b}
+.option.wrong{background:#fde8e8;border-color:#c33}
+.small{font-size:13px;color:#66748a}
+.stat{font-size:25px;font-weight:bold;color:var(--navy)}
 .hidden{display:none}
-nav{position:sticky;bottom:0;background:white;display:flex;justify-content:space-around;padding:12px;border-top:1px solid #e5e9f0}
-nav button{background:white;color:#24436d;padding:8px;font-size:12px}
-.tag{background:#eaf3ff;color:#205b99;padding:5px 9px;border-radius:20px;font-size:11px}
+footer{text-align:center;padding:25px;color:#718096;font-size:13px}
 </style>
 </head>
 <body>
 <header>
-<h1>MedPrep <span>NEET UG</span></h1>
-<p>Your personal NEET preparation platform</p>
-<h2 style="color:white">Learn. Practice. Succeed.</h2>
-<p>Build your medical career, one question at a time.</p>
+<h1>MedPrep NEET UG</h1>
+<p>Your preparation. Your progress. Your future.</p>
 </header>
+
+<nav>
+<button onclick="showPage('home')">Home</button>
+<button onclick="showPage('practice')">Practice</button>
+<button onclick="showPage('mock')">Mock Test</button>
+<button onclick="showPage('progress')">Progress</button>
+</nav>
 
 <main>
 <section id="home">
-<h2>Welcome, Aspirant! 👋</h2>
-<p class="muted">Your preparation dashboard</p>
+<div class="card">
+<h2>Welcome to MedPrep NEET UG</h2>
+<p>Prepare Physics, Chemistry and Biology with topic-wise practice.</p>
 <div class="grid">
-<div class="card"><div class="big" id="attempts">0</div><small>Questions attempted</small></div>
-<div class="card"><div class="big" id="accuracy">0%</div><small>Accuracy</small></div>
-<div class="card"><div class="big" id="bookmarks">0</div><small>Bookmarks</small></div>
-<div class="card"><div class="big" id="streak">0</div><small>Questions correct</small></div>
+<div class="subject" onclick="openSubject('Physics')"><strong>⚛ Physics</strong><span>Concepts and MCQs</span></div>
+<div class="subject" onclick="openSubject('Chemistry')"><strong>🧪 Chemistry</strong><span>Physical, Organic and Inorganic</span></div>
+<div class="subject" onclick="openSubject('Biology')"><strong>🧬 Biology</strong><span>Botany and Zoology</span></div>
 </div>
-
+</div>
 <div class="card">
-<b>Daily target: 20 questions</b>
-<div class="bar"><div class="fill" id="dailyBar"></div></div>
-<small id="dailyText">0 / 20 completed</small>
-</div>
-
-<h3>Choose your subject</h3>
+<h3>Quick overview</h3>
 <div class="grid">
-<button class="subject" onclick="subject('Physics')"><span class="big">⚡</span><b>Physics</b><small>Practice questions</small></button>
-<button class="subject" onclick="subject('Chemistry')"><span class="big">🧪</span><b>Chemistry</b><small>Practice questions</small></button>
-<button class="subject" onclick="subject('Botany')"><span class="big">🌿</span><b>Botany</b><small>Practice questions</small></button>
-<button class="subject" onclick="subject('Zoology')"><span class="big">🧬</span><b>Zoology</b><small>Practice questions</small></button>
+<div><div class="stat" id="totalAnswered">0</div><span class="small">Questions attempted</span></div>
+<div><div class="stat" id="totalCorrect">0</div><span class="small">Correct answers</span></div>
+<div><div class="stat" id="accuracy">0%</div><span class="small">Accuracy</span></div>
 </div>
-
-<h3>Examination centre</h3>
-<div class="card">
-<span class="tag">TIMED TEST</span>
-<h3>NEET Practice Mock Test</h3>
-<p class="muted">12 available sample questions • 15 minutes</p>
-<button onclick="startTest()">Start Mock Test →</button>
-</div>
-
-<h3>Performance analytics</h3>
-<div class="card">
-<p>Correct answers: <b id="correctCount">0</b></p>
-<p>Incorrect answers: <b id="wrongCount">0</b></p>
-<p>Overall accuracy: <b id="analysisAccuracy">0%</b></p>
-<button class="secondary" onclick="resetStats()">Reset progress</button>
-</div>
-
-<h3>Membership</h3>
-<div class="grid">
-<div class="card">
-<span class="tag">FREE</span>
-<h3>Free Plan</h3>
-<p class="muted">Practice sample MCQs and track progress.</p>
-<b>₹0</b>
-
 </div>
 <div class="card">
-<span class="tag">COMING SOON</span>
-<h3>Premium Plan</h3>
-<p class="muted">Planned: expanded question banks, detailed tests and advanced analytics.</p>
-<b>Premium</b>
-</div>
+<h3>Study structure</h3>
+<p><b>Physics:</b> Mechanics, Electricity, Optics and more.</p>
+<p><b>Chemistry:</b> Physical, Organic and Inorganic Chemistry.</p>
+<p><b>Biology:</b> Botany and Zoology.</p>
 </div>
 </section>
 
 <section id="practice" class="hidden">
-<button class="secondary" onclick="home()">← Home</button>
 <div class="card">
-<p id="subjectName" class="muted"></p>
-<p id="timer" class="big"></p>
-<p id="number"></p>
-<h3 id="question"></h3>
-<div id="options"></div>
-<p id="explanation" class="muted"></p>
-<button id="next" class="full" disabled onclick="next()">Next question →</button>
+<h2>Chapter-wise Practice</h2>
+<label for="subject">Choose subject</label>
+<select id="subject" onchange="updateChapters()">
+<option>Physics</option><option>Chemistry</option><option>Biology</option>
+</select>
+<div id="bioSection" class="hidden">
+<label for="division">Biology section</label>
+<select id="division" onchange="updateChapters()">
+<option>Botany</option><option>Zoology</option>
+</select>
+</div>
+<label for="chapter">Choose chapter</label>
+<select id="chapter"></select>
+<button class="btn" onclick="startPractice()">Start practice</button>
+</div>
+<div id="quizArea"></div>
+</section>
+
+<section id="mock" class="hidden">
+
+<div class="card">
+<h2>NEET Mock Test</h2>
+<p>This demo contains a limited sample question bank. A full NEET mock requires 180 verified questions.</p>
+<p><b>Marking scheme:</b> +4 for correct, -1 for incorrect, 0 for unanswered.</p>
+<p id="mockCount"></p>
+<button class="btn" onclick="startMock()">Start sample test</button>
+<div id="mockArea"></div>
 </div>
 </section>
 
-<section id="saved" class="hidden">
-<h2>Bookmarked Questions ☆</h2>
-<div id="savedList"></div>
+<section id="progress" class="hidden">
+<div class="card">
+<h2>Your Progress</h2>
+<p>Attempted: <b id="pAttempted">0</b></p>
+<p>Correct: <b id="pCorrect">0</b></p>
+<p>Incorrect: <b id="pWrong">0</b></p>
+<p>Accuracy: <b id="pAccuracy">0%</b></p>
+<button class="btn" onclick="resetProgress()">Reset progress</button>
+</div>
 </section>
 </main>
-
-<nav>
-<button onclick="home()">⌂ Home</button>
-<button onclick="subject('All')">✎ Practice</button>
-<button onclick="showSaved()">☆ Saved</button>
-</nav>
+<footer>MedPrep NEET UG • Keep learning every day</footer>
 
 <script>
-const bank=[
-{s:"Physics",c:"Current Electricity",q:"What is the SI unit of electric current?",o:["Volt","Ampere","Ohm","Watt"],a:1,e:"Ampere is the SI unit of electric current."},
-{s:"Physics",c:"Motion",q:"Which of these is a scalar quantity?",o:["Velocity","Force","Speed","Displacement"],a:2,e:"Speed has magnitude only."},
-{s:"Physics",c:"Units",q:"SI unit of power is:",o:["Joule","Watt","Newton","Pascal"],a:1,e:"Power is measured in watt."},
-{s:"Chemistry",c:"Atomic Structure",q:"Atomic number of carbon is:",o:["4","6","8","12"],a:1,e:"Carbon has atomic number 6."},
-{s:"Chemistry",c:"Chemical Bonding",q:"Which bond involves sharing of electrons?",o:["Ionic","Covalent","Metallic","Hydrogen"],a:1,e:"Covalent bonds involve sharing electron pairs."},
-{s:"Chemistry",c:"Equilibrium",q:"The pH of neutral water at 25°C is:",o:["0","5","7","14"],a:2,e:"Neutral water has pH 7 at 25°C."},
-{s:"Botany",c:"Cell Biology",q:"The powerhouse of the cell is:",o:["Nucleus","Mitochondria","Ribosome","Golgi body"],a:1,e:"Mitochondria generate most cellular ATP."},
-{s:"Botany",c:"Plant Physiology",q:"Photosynthesis occurs mainly in:",o:["Mitochondria","Chloroplast","Nucleus","Vacuole"],a:1,e:"Chloroplasts contain chlorophyll."},
-{s:"Botany",c:"Plant Physiology",q:"Which pigment is essential for photosynthesis?",o:["Haemoglobin","Chlorophyll","Melanin","Keratin"],a:1,e:"Chlorophyll absorbs light energy."},
-{s:"Zoology",c:"Excretion",q:"Functional unit of kidney is:",o:["Neuron","Nephron","Alveolus","Villus"],a:1,e:"Nephron is the functional unit of kidney."},
-{s:"Zoology",c:"Endocrine System",q:"Insulin is secreted by:",o:["Alpha cells","Beta cells","Delta cells","Acinar cells"],a:1,e:"Beta cells of pancreatic islets secrete insulin."},
-{s:"Zoology",c:"Circulation",q:"Which blood cells transport oxygen?",o:["WBC","Platelets","RBC","Lymphocytes"],a:2,e:"RBCs carry oxygen using haemoglobin."}
+const chapters={
+Physics:["Units and Measurements","Motion in a Straight Line","Laws of Motion","Work, Energy and Power","Current Electricity","Ray Optics"],
+Chemistry:["Some Basic Concepts of Chemistry","Atomic Structure","Chemical Bonding","Thermodynamics","Equilibrium","Organic Chemistry Basics"],
+Biology:["The Living World","Biological Classification","Plant Kingdom","Animal Kingdom","Cell: The Unit of Life","Human Physiology","Genetics and Evolution"]
+};
+
+const questions=[
+{subject:"Physics",chapter:"Units and Measurements",q:"The SI unit of force is:",o:["Joule","Newton","Watt","Pascal"],a:1,e:"The SI unit of force is newton (N), equal to kg m s⁻²."},
+{subject:"Physics",chapter:"Motion in a Straight Line",q:"The slope of a displacement-time graph represents:",o:["Acceleration","Velocity","Force","Momentum"],a:1,e:"The slope of a displacement-time graph gives velocity."},
+{subject:"Physics",chapter:"Work, Energy and Power",q:"The SI unit of work is:",o:["Newton","Joule","Watt","Pascal"],a:1,e:"Work is measured in joules (J)."},
+{subject:"Physics",chapter:"Current Electricity",q:"The SI unit of electric current is:",o:["Volt","Ohm","Ampere","Coulomb"],a:2,e:"Electric current is measured in ampere."},
+{subject:"Chemistry",chapter:"Atomic Structure",q:"The maximum number of electrons in the M shell is:",o:["8","18","32","2"],a:1,e:"The maximum number is 2n². For M shell, n=3, so 18."},
+{subject:"Chemistry",chapter:"Chemical Bonding",q:"A covalent bond involves:",o:["Transfer of electrons","Sharing of electrons","Transfer of protons","Sharing of neutrons"],a:1,e:"A covalent bond is formed by sharing electron pairs."},
+{subject:"Chemistry",chapter:"Some Basic Concepts of Chemistry",q:"One mole contains approximately:",o:["6.022 × 10²³ entities","3 × 10⁸ entities","9.8 entities","1.6 × 10⁻¹⁹ entities"],a:0,e:"Avogadro constant is approximately 6.022 × 10²³ mol⁻¹."},
+{subject:"Chemistry",chapter:"Thermodynamics",q:"The SI unit of energy is:",o:["Pascal","Joule","Kelvin","Mole"],a:1,e:"The SI unit of energy is joule."},
+{subject:"Biology",chapter:"The Living World",division:"Botany",q:"The basic unit of classification is:",o:["Family","Genus","Species","Order"],a:2,e:"Species is the basic unit of biological classification."},
+{subject:"Biology",chapter:"Plant Kingdom",division:"Botany",q:"The dominant phase in bryophytes is:",o:["Sporophyte","Gametophyte","Seed","Embryo"],a:1,e:"The gametophyte is the dominant, independent phase in bryophytes."},
+{subject:"Biology",chapter:"Animal Kingdom",division:"Zoology",q:"Canal system is characteristic of:",o:["Porifera","Annelida","Mollusca","Arthropoda"],a:0,e:"A canal system is characteristic of sponges (Porifera)."},
+{subject:"Biology",chapter:"Human Physiology",division:"Zoology",q:"The functional unit of the kidney is:",o:["Neuron","Nephron","Alveolus","Villus"],a:1,e:"The nephron is the structural and functional unit of the kidney."}
 ];
 
-let questions=[],i=0,answered=false,correct=0,wrong=0;
-let mode="practice",seconds=900,clock=null;
-let attempts=Number(localStorage.v4attempts||0);
-let totalCorrect=Number(localStorage.v4correct||0);
-let totalWrong=Number(localStorage.v4wrong||0);
-let saved=JSON.parse(localStorage.v4saved||"[]");
-let selected=-1;
+let stats=JSON.parse(localStorage.getItem("medprepStats")||'{"attempted":0,"correct":0,"wrong":0}');
+let current=[],index=0,correctNow=0,wrongNow=0,mockMode=false;
 
-function stats(){
-document.getElementById("attempts").textContent=attempts;
-document.getElementById("accuracy").textContent=attempts?Math.round(totalCorrect/attempts*100)+"%":"0%";
-document.getElementById("bookmarks").textContent=saved.length;
-document.getElementById("streak").textContent=totalCorrect;
-document.getElementById("correctCount").textContent=totalCorrect;
-document.getElementById("wrongCount").textContent=totalWrong;
-document.getElementById("analysisAccuracy").textContent=attempts?Math.round(totalCorrect/attempts*100)+"%":"0%";
-let done=Number(localStorage.v4daily||0);
-document.getElementById("dailyBar").style.width=Math.min(done/20*100,100)+"%";
-document.getElementById("dailyText").textContent=Math.min(done,20)+" / 20 completed";
+function showPage(id){
+document.querySelectorAll("main section").forEach(s=>s.classList.add("hidden"));
+document.getElementById(id).classList.remove("hidden");
+updateStats();
 }
-function home(){
-clearInterval(clock);
-["home","practice","saved"].forEach(x=>document.getElementById(x).classList.add("hidden"));
-document.getElementById("home").classList.remove("hidden");
-stats();
-}
-function subject(s){
+function openSubject(s){
 
-mode="practice";
-questions=bank.filter(q=>s==="All"||q.s===s);
-begin();
+showPage("practice");
+document.getElementById("subject").value=s;
+updateChapters();
 }
-function startTest(){
-mode="test";
-questions=[...bank];
-begin();
+function updateChapters(){
+let s=document.getElementById("subject").value;
+let bio=document.getElementById("bioSection");
+bio.classList.toggle("hidden",s!=="Biology");
+let list=chapters[s];
+let chapter=document.getElementById("chapter");
+chapter.innerHTML="";
+list.forEach(c=>chapter.add(new Option(c,c)));
 }
-function begin(){
-i=0;correct=0;wrong=0;
-document.getElementById("home").classList.add("hidden");
-document.getElementById("saved").classList.add("hidden");
-document.getElementById("practice").classList.remove("hidden");
-seconds=900;
-clearInterval(clock);
-if(mode==="test"){
-clock=setInterval(()=>{
-seconds--;
-document.getElementById("timer").textContent="Time: "+Math.floor(seconds/60)+":"+String(seconds%60).padStart(2,"0");
-if(seconds<=0)finish();
-},1000);
-}else document.getElementById("timer").textContent="Practice mode";
-load();
+function startPractice(){
+let s=document.getElementById("subject").value;
+let c=document.getElementById("chapter").value;
+let d=document.getElementById("division").value;
+current=questions.filter(q=>q.subject===s&&q.chapter===c&&(s!=="Biology"||q.division===d));
+if(!current.length){
+document.getElementById("quizArea").innerHTML='<div class="card">No sample questions are available for this chapter yet. More verified questions will be added in future updates.</div>';
+return;
 }
-function load(){
-if(i>=questions.length){finish();return;}
-answered=false;selected=-1;
-let q=questions[i];
-document.getElementById("subjectName").textContent=q.s+" • "+q.c;
-document.getElementById("number").textContent="Question "+(i+1)+" of "+questions.length;
-document.getElementById("question").textContent=q.q;
-document.getElementById("explanation").textContent="";
-document.getElementById("next").disabled=true;
-document.getElementById("next").textContent=i===questions.length-1?"Finish":"Next question →";
-let area=document.getElementById("options");area.innerHTML="";
-q.o.forEach((v,n)=>{
-let b=document.createElement("button");b.className="option full";
-b.textContent=String.fromCharCode(65+n)+". "+v;
-b.onclick=()=>choose(n);area.appendChild(b);
-});
+index=0;correctNow=0;wrongNow=0;mockMode=false;
+showQuestion("quizArea");
 }
-function choose(n){
-if(answered)return;
-answered=true;
-let q=questions[i];selected=n;
-if(n===q.a)correct++;else wrong++;
-attempts++;totalCorrect+=n===q.a?1:0;totalWrong+=n===q.a?0:1;
-localStorage.v4attempts=attempts;
-localStorage.v4correct=totalCorrect;
-localStorage.v4wrong=totalWrong;
-localStorage.v4daily=Number(localStorage.v4daily||0)+1;
-[...document.querySelectorAll(".option")].forEach((b,k)=>{
-if(k===q.a)b.classList.add("correct");
-else if(k===n)b.classList.add("wrong");
-});
-document.getElementById("explanation").textContent=(n===q.a?"Correct! ":"Incorrect. ")+q.e;
-document.getElementById("next").disabled=false;
-stats();
-}
-function next(){if(answered){i++;load();}}
-function finish(){
-clearInterval(clock);
-let score=correct*4-wrong;
-alert("Test completed!\nCorrect: "+correct+"\nWrong: "+wrong+"\nScore: "+score+" / "+(questions.length*4));
-home();
-}
-function showSaved(){
-clearInterval(clock);
-["home","practice"].forEach(x=>document.getElementById(x).classList.add("hidden"));
-document.getElementById("saved").classList.remove("hidden");
-let area=document.getElementById("savedList");area.innerHTML="";
-if(!saved.length)area.textContent="No saved questions yet.";
-saved.forEach((q,n)=>{
-let div=document.createElement("div");div.className="card";
-let title=document.createElement("b");title.textContent=q.s+" • "+q.c;
-let question=document.createElement("p");question.textContent=q.q;
-let remove=document.createElement("button");remove.className="secondary";remove.textContent="Remove";
-remove.onclick=()=>{saved.splice(n,1);localStorage.v4saved=JSON.stringify(saved);showSaved();stats();};
-div.append(title,question,remove);area.appendChild(div);
-});
-stats();
-}
-document.getElementById("question").addEventListener("click",()=>{});
-function resetStats(){
-if(!confirm("Reset all your practice statistics?"))return;
-attempts=0;totalCorrect=0;totalWrong=0;
-["v4attempts","v4correct","v4wrong","v4daily"].forEach(k=>localStorage.removeItem(k));
-home();
-}
-document.getElementById("next").insertAdjacentHTML;
-const originalLoad=load;
-load=function(){
-originalLoad();
-let q=questions[i];
-if(q){
+function showQuestion(target){
+let q=current[index];
+document.getElementById(target).innerHTML=`
+<div class="card">
+<p class="small">Question ${index+1} of ${current.length}</p>
+<h3>${q.q}</h3>
+<div id="options"></div>
+<div id="feedback"></div>
+</div>`;
+let area=document.getElementById("options");
+q.o.forEach((option,i)=>{
 let b=document.createElement("button");
-b.className="secondary";
-b.style.marginTop="12px";
-b.textContent=saved.some(x=>x.q===q.q)?"★ Saved":"☆ Bookmark";
-b.onclick=()=>{
-let pos=saved.findIndex(x=>x.q===q.q);
-if(pos>=0)saved.splice(pos,1);
-else saved.push({s:q.s,c:q.c,q:q.q});
-localStorage.v4saved=JSON.stringify(saved);
-b.textContent=pos>=0?"☆ Bookmark":"★ Saved";
-stats();
-};
-document.getElementById("options").after(b);
+b.className="option";b.textContent=String.fromCharCode(65+i)+". "+option;
+b.onclick=()=>answer(i,target);
+area.appendChild(b);
+});
 }
-};
-stats();
+function answer(choice,target){
+let q=current[index],buttons=document.querySelectorAll("#options button");
+buttons.forEach((b,i)=>{b.disabled=true;if(i===q.a)b.classList.add("correct");if(i===choice&&i!==q.a)b.classList.add("wrong");});
+let right=choice===q.a;
+if(right){correctNow++;stats.correct++;}else{wrongNow++;stats.wrong++;}
+stats.attempted++;
+localStorage.setItem("medprepStats",JSON.stringify(stats));
+document.getElementById("feedback").innerHTML=
+`<p><b>${right?"Correct!":"Incorrect."}</b> ${q.e}</p>
+<button class="btn" onclick="nextQuestion('${target}')">${index===current.length-1?"Finish":"Next question"}</button>`;
+updateStats();
+}
+function nextQuestion(target){
+index++;
+if(index<current.length){showQuestion(target);return;}
+document.getElementById(target).innerHTML=`<div class="card"><h3>Practice completed!</h3><p>Correct: ${correctNow}</p><p>Incorrect: ${wrongNow}</p><button class="btn" onclick="showPage('practice')">Back to practice</button></div>`;
+}
+function startMock(){
+current=questions.slice();index=0;correctNow=0;wrongNow=0;mockMode=true;
+document.getElementById("mockArea").innerHTML='<div id="mockQuestion"></div>';
+showQuestion("mockQuestion");
+}
+function updateStats(){
+let accuracy=stats.attempted?Math.round(stats.correct/stats.attempted*100):0;
+document.getElementById("totalAnswered").textContent=stats.attempted;
+document.getElementById("totalCorrect").textContent=stats.correct;
+document.getElementById("accuracy").textContent=accuracy+"%";
+document.getElementById("pAttempted").textContent=stats.attempted;
+document.getElementById("pCorrect").textContent=stats.correct;
+document.getElementById("pWrong").textContent=stats.wrong;
+document.getElementById("pAccuracy").textContent=accuracy+"%";
+}
+function resetProgress(){
+if(confirm("Are you sure you want to reset your progress?")){
+stats={attempted:0,correct:0,wrong:0};
+localStorage.setItem("medprepStats",JSON.stringify(stats));updateStats();
+}
+}
+updateChapters();
+document.getElementById("mockCount").textContent="Available sample questions: "+questions.length;
+updateStats();
 </script>
 </body>
 </html>
