@@ -322,6 +322,30 @@ $("dailyQuestion").textContent=q.q;
 q.o.forEach((v,i)=>{let b=document.createElement("button");b.className="option";b.textContent=String.fromCharCode(65+i)+". "+v;b.onclick=()=>{$("dailyExplanation").textContent="Explanation: "+q.e;[...$("dailyOptions").children].forEach(x=>x.disabled=true);b.classList.add(i===q.a?"correct":"wrong")};$("dailyOptions").appendChild(b)});
 }
 daily();updateStats();
-</script>
+// MEDPREP NEET UG - ADMIN PANEL
+const ADMIN_PASSWORD = "MedPrep@123";
+
+function openAdminPanel() {
+  const password = prompt("Enter Admin Password:");
+
+  if (password !== ADMIN_PASSWORD) {
+    alert("Incorrect password!");
+    return;
+  }
+
+  const choice = prompt(
+    "MEDPREP ADMIN PANEL\n\n1. Add Question\n2. Cancel"
+  );
+
+  if (choice === "1") {
+    alert("Question manager will be added in the next step.");
+  }
+}
+  </script>
+  <button
+  onclick="openAdminPanel()"
+  style="position:fixed;bottom:8px;right:8px;opacity:0.15;font-size:10px;z-index:9999;">
+  Admin
+</button>
 </body>
 </html>
